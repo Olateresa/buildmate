@@ -1,0 +1,150 @@
+
+import os
+import urllib.parse
+import gradio as gr
+
+# BuildMate: Osogbo construction marketplace prototype
+
+PRODUCTS = [
+    {
+        "name": "Concrete Mixer",
+        "category": "Equipment Rental",
+        "price": "Request rental price",
+        "location": "Osogbo",
+        "description": "For mixing concrete on building projects.",
+        "emoji": "🏗️",
+    },
+    {
+        "name": "Scaffolding",
+        "category": "Equipment Rental",
+        "price": "Request rental price",
+        "location": "Osogbo",
+        "description": "For working safely at height on construction sites.",
+        "emoji": "🪜",
+    },
+    {
+        "name": "Generator",
+        "category": "Equipment Rental",
+        "price": "Request rental price",
+        "location": "Osogbo",
+        "description": "Power support for construction projects.",
+        "emoji": "⚡",
+    },
+    {
+        "name": "Cement",
+        "category": "Building Materials",
+        "price": "Request current price",
+        "location": "Osogbo",
+        "description": "Contact a supplier for current price and availability.",
+        "emoji": "🧱",
+    },
+    {
+        "name": "Building Blocks",
+        "category": "Building Materials",
+        "price": "Request current price",
+        "location": "Osogbo",
+        "description": "Ask about block sizes, quantity, and availability.",
+        "emoji": "🏠",
+    },
+    {
+        "name": "Sharp Sand",
+        "category": "Building Materials",
+        "price": "Request current price",
+        "location": "Osogbo",
+        "description": "Ask suppliers about quantity and delivery options.",
+        "emoji": "🚚",
+    },
+]
+
+
+def show_products(category):
+    results = []
+
+    for product in PRODUCTS:
+        if category != "All" and product["category"] != category:
+            continue
+
+        results.append(
+            f"### {product['emoji']} {product['name']}\n"
+            f"**Category:** {product['category']}  \n"
+            f"**Location:** {product['location']}  \n"
+            f"**Price:** {product['price']}  \n"
+            f"{product['description']}"
+        )
+
+    return "\n\n---\n\n".join(results) or "No listings in this category."
+
+
+def make_whatsapp_link(product_name):
+    message = (
+        f"Hello BuildMate! I am interested in {product_name} "
+        "in Osogbo. Please share the price and availability."
+    )
+
+    # Replace with a real supplier's WhatsApp number later.
+    return (
+        "https://wa.me/?text="
+        + urllib.parse.quote(message)
+    )
+
+
+def enquire(product_name):
+    return make_whatsapp_link(product_name)
+
+
+with gr.Blocks(title="BuildMate | Osogbo") as demo:
+    gr.Markdown(
+        """
+        # 🏗️ BuildMate
+        ### Find construction equipment and building materials in Osogbo
+
+        Discover listings and contact suppliers through WhatsApp.
+        """
+    )
+
+    category = gr.Dropdown(
+        choices=[
+            "All",
+            "Equipment Rental",
+            "Building Materials",
+        ],
+        value="All",
+        label="Choose a category",
+    )
+
+    listings = gr.Markdown()
+    category.change(show_products, inputs=category, outputs=listings)
+
+    gr.Markdown("## Browse listings")
+
+    with gr.Row():
+        product = gr.Dropdown(
+            choices=[item["name"] for item in PRODUCTS],
+            value="Concrete Mixer",
+            label="Choose an item to enquire about",
+        )
+
+        whatsapp = gr.Button("💬 Prepare WhatsApp Enquiry")
+
+    enquiry_link = gr.Markdown()
+    whatsapp.click(
+        lambda name: (
+            f"[Open WhatsApp enquiry]({enquire(name)})"
+        ),
+        inputs=product,
+        outputs=enquiry_link,
+    )
+
+    gr.Markdown(
+        """
+        ---
+        **BuildMate notice:** These are sample listings for demonstration.
+        Prices, availability, suppliers, and delivery must be confirmed.
+        """
+    )
+
+    demo.load(show_products, inputs=category, outputs=listings)
+
+
+if __name__ == "__main__":
+    demo.launch()
