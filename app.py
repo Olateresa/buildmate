@@ -145,6 +145,9 @@ with gr.Blocks(title="BuildMate | Osogbo") as demo:
 
     demo.load(show_products, inputs=category, outputs=listings)
 
-
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", "10000"))
+    )
+
