@@ -115,7 +115,29 @@ with gr.Blocks(title="BuildMate | Osogbo") as demo:
     listings = gr.Markdown()
     category.change(show_products, inputs=category, outputs=listings)
 
-    gr.Markdown("## Browse listings")
+    
+    gr.Markdown(
+        """
+        ---
+        ## 📍 BuildMate Ekiti — Building Materials
+
+        **Supplier location:** Ado-Ekiti, Ekiti State
+
+        Available materials:
+        - 🚚 Sharp sand
+        - 🪨 Gravel
+        - 🪨 Stones
+        - 🏗️ Filling sand
+
+        **Price and delivery:** Call to confirm current prices,
+        availability, and delivery arrangements.
+
+        **Supplier phone:** +234 701 889 8977
+
+        [📞 Call Supplier](tel:+2347018898977)
+        """
+    )
+
 
     with gr.Row():
         product = gr.Dropdown(
