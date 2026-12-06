@@ -57,6 +57,7 @@ PRODUCTS = [
 ]
 
 
+
 def show_products(category):
     results = []
 
@@ -64,15 +65,34 @@ def show_products(category):
         if category != "All" and product["category"] != category:
             continue
 
-        results.append(
-            f"### {product['emoji']} {product['name']}\n"
-            f"**Category:** {product['category']}  \n"
-            f"**Location:** {product['location']}  \n"
-            f"**Price:** {product['price']}  \n"
-            f"{product['description']}"
-        )
+        card = f"""
+<div style="
+    background: white;
+    border: 1px solid #C9E5FA;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 12px 0;
+    box-shadow: 0 3px 10px rgba(21, 94, 154, 0.08);
+">
+    <div style="font-size: 32px;">{product['emoji']}</div>
+    <h3 style="color: #155E9A; margin: 8px 0;">
+        {product['name']}
+    </h3>
+    <p style="color: #46677F; margin: 6px 0;">
+        {product['category']} · {product['location']}
+    </p>
+    <p style="font-weight: 600; margin: 8px 0;">
+        {product['price']}
+    </p>
+    <p style="color: #46677F; margin-bottom: 0;">
+        {product['description']}
+    </p>
+</div>
+"""
+        results.append(card)
 
-    return "\n\n---\n\n".join(results) or "No listings in this category."
+    return "\n".join(results) or "No listings in this category."
+
 
 
 def make_whatsapp_link(product_name):
