@@ -58,12 +58,20 @@ PRODUCTS = [
 
 
 
-def show_products(category):
+def show_products(category, search_text=""):
     results = []
 
     for product in PRODUCTS:
-        if category != "All" and product["category"] != category:
-            continue
+    if category != "All" and product["category"] != category:
+        continue
+
+    if search_text.strip().lower() not in (
+        product["name"] + " " +
+        product["category"] + " " +
+        product["location"] + " " +
+        product["description"]
+    ).lower():
+        continue
 
         card = f"""
 <div style="
@@ -185,7 +193,10 @@ body, .gradio-container {
     </div>
     """
 )
-
+search_box = gr.Textbox(
+    label="Search products",
+    placeholder="Try cement, mixer, generator, or sand...",
+)
 
     category = gr.Dropdown(
         choices=[
@@ -198,7 +209,17 @@ body, .gradio-container {
     )
 
     listings = gr.Markdown()
-    category.change(show_products, inputs=category, outputs=listings)
+    category.change(
+    show_products,
+    inputs=[category, search_box],
+    outputs=listings,
+)
+
+search_box.input(
+    show_products,
+    inputs=[category, search_box],
+    outputs=listings,
+)
 
     
     gr.Markdown(
@@ -254,7 +275,11 @@ body, .gradio-container {
         """
     )
 
-    demo.load(show_products, inputs=category, outputs=listings)
+    demo.load(
+    show_products,
+    inputs=[category, search_box],
+    outputs=listings,
+)
 
 if __name__ == "__main__":
     demo.launch(
