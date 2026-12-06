@@ -134,7 +134,11 @@ with gr.Blocks(title="BuildMate | Osogbo") as demo:
 
         **Supplier phone:** +234 701 889 8977
 
-        [📞 Call Supplier](tel:+2347018898977)
+        
+[📞 Call Supplier](tel:+2347018898977)
+
+[💬 Enquire on WhatsApp](https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20your%20building%20materials%20on%20BuildMate%20Ekiti.)
+
         """
     )
 
