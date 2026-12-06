@@ -58,20 +58,21 @@ PRODUCTS = [
 
 
 
+
 def show_products(category, search_text=""):
     results = []
 
     for product in PRODUCTS:
-    if category != "All" and product["category"] != category:
-        continue
+        if category != "All" and product["category"] != category:
+            continue
 
-    if search_text.strip().lower() not in (
-        product["name"] + " " +
-        product["category"] + " " +
-        product["location"] + " " +
-        product["description"]
-    ).lower():
-        continue
+        if search_text.strip().lower() not in (
+            product["name"] + " " +
+            product["category"] + " " +
+            product["location"] + " " +
+            product["description"]
+        ).lower():
+            continue
 
         card = f"""
 <div style="
@@ -100,6 +101,7 @@ def show_products(category, search_text=""):
         results.append(card)
 
     return "\n".join(results) or "No listings in this category."
+
 
 
 
