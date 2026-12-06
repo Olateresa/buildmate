@@ -108,9 +108,7 @@ with gr.Blocks(
     }
     """
 ) as demo:
-
-    
-gr.Markdown(
+    gr.Markdown(
     """
     <div style="
         background: linear-gradient(135deg, #DDF1FF, #F5FAFF);
