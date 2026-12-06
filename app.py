@@ -227,24 +227,61 @@ with gr.Blocks(
 
         **Supplier location:** Ado-Ekiti, Ekiti State
 
-        Available materials:
-        - 🚚 Sharp sand
-        - 🪨 Gravel
-        - 🪨 Stones
-        - 🏗️ Filling sand
-
-        **Price and delivery:** Call to confirm current prices,
-        availability, and delivery arrangements.
+        **Price and delivery:** Contact the supplier to confirm current
+        prices, availability, and delivery arrangements.
 
         **Supplier phone:** +234 701 889 8977
 
-        
-[📞 Call Supplier](tel:+2347018898977)
+        [📞 Call Supplier](tel:+2347018898977)
 
-[💬 Enquire on WhatsApp](https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20your%20building%20materials%20on%20BuildMate%20Ekiti.)
-
+        [💬 Enquire on WhatsApp](https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20your%20building%20materials%20on%20BuildMate%20Ekiti.)
         """
     )
+
+    gr.HTML(
+        """
+        <div style="background:white; border:1px solid #C9E5FA;
+                    border-radius:14px; padding:20px; margin:12px 0;">
+            <div style="font-size:30px;">🚚</div>
+            <h3 style="color:#155E9A;">Sharp Sand</h3>
+            <p><b>Location:</b> Ado-Ekiti, Ekiti State</p>
+            <p>Contact the supplier for current price and delivery.</p>
+            <a href="https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20sharp%20sand."
+               target="_blank">💬 Enquire about Sharp Sand</a>
+        </div>
+
+        <div style="background:white; border:1px solid #C9E5FA;
+                    border-radius:14px; padding:20px; margin:12px 0;">
+            <div style="font-size:30px;">🪨</div>
+            <h3 style="color:#155E9A;">Gravel</h3>
+            <p><b>Location:</b> Ado-Ekiti, Ekiti State</p>
+            <p>Contact the supplier for current price and delivery.</p>
+            <a href="https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20gravel."
+               target="_blank">💬 Enquire about Gravel</a>
+        </div>
+
+        <div style="background:white; border:1px solid #C9E5FA;
+                    border-radius:14px; padding:20px; margin:12px 0;">
+            <div style="font-size:30px;">🪨</div>
+            <h3 style="color:#155E9A;">Stones</h3>
+            <p><b>Location:</b> Ado-Ekiti, Ekiti State</p>
+            <p>Contact the supplier for current price and delivery.</p>
+            <a href="https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20stones."
+               target="_blank">💬 Enquire about Stones</a>
+        </div>
+
+        <div style="background:white; border:1px solid #C9E5FA;
+                    border-radius:14px; padding:20px; margin:12px 0;">
+            <div style="font-size:30px;">🏗️</div>
+            <h3 style="color:#155E9A;">Filling Sand</h3>
+            <p><b>Location:</b> Ado-Ekiti, Ekiti State</p>
+            <p>Contact the supplier for current price and delivery.</p>
+            <a href="https://wa.me/2347018898977?text=Hello%2C%20I%20am%20interested%20in%20filling%20sand."
+               target="_blank">💬 Enquire about Filling Sand</a>
+        </div>
+        """
+    )
+
 
 
     with gr.Row():
