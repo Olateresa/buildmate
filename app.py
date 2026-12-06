@@ -1,7 +1,7 @@
 
-import os
-import urllib.parse
 import gradio as gr
+import os
+from supabase import create_client
 
 # BuildMate: Osogbo construction marketplace prototype
 
