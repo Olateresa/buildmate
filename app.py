@@ -123,6 +123,7 @@ def enquire(product_name):
 
 
 
+
 with gr.Blocks(
     title="BuildMate | Construction Marketplace",
     theme=gr.themes.Soft(
@@ -130,44 +131,37 @@ with gr.Blocks(
         secondary_hue="sky",
         neutral_hue="slate",
     ),
-    
-css="""
-.gradio-container {
-    max-width: 1100px !important;
-    margin: auto !important;
-    background: #EAF6FF !important;
-}
+    css="""
+    .gradio-container {
+        max-width: 1100px !important;
+        margin: auto !important;
+        background: #EAF6FF !important;
+    }
 
-/* Light-blue theme for the whole page */
-body, .gradio-container {
-    background: #EAF6FF !important;
-}
+    body, .gradio-container {
+        background: #EAF6FF !important;
+    }
 
-/* Clean white panels */
-.gradio-container .block,
-.gradio-container .form {
-    border-color: #C9E5FA !important;
-    border-radius: 14px !important;
-}
+    .gradio-container .block,
+    .gradio-container .form {
+        border-color: #C9E5FA !important;
+        border-radius: 14px !important;
+    }
 
-/* Blue buttons */
-.gradio-container button {
-    border-radius: 10px !important;
-}
+    .gradio-container button {
+        border-radius: 10px !important;
+    }
 
-/* Clear headings */
-.gradio-container h1,
-.gradio-container h2,
-.gradio-container h3 {
-    color: #155E9A !important;
-}
+    .gradio-container h1,
+    .gradio-container h2,
+    .gradio-container h3 {
+        color: #155E9A !important;
+    }
 
-/* Comfortable content spacing */
-.gradio-container .wrap {
-    gap: 14px !important;
-}
-"""
-
+    .gradio-container .wrap {
+        gap: 14px !important;
+    }
+    """
 ) as demo:
     gr.Markdown(
     """
@@ -194,11 +188,12 @@ body, .gradio-container {
         </p>
     </div>
     """
-)
-search_box = gr.Textbox(
-    label="Search products",
-    placeholder="Try cement, mixer, generator, or sand...",
-)
+    
+    )
+    search_box = gr.Textbox(
+        label="Search products",
+        placeholder="Try cement, mixer, generator, or sand...",
+    )
 
     category = gr.Dropdown(
         choices=[
@@ -211,17 +206,18 @@ search_box = gr.Textbox(
     )
 
     listings = gr.Markdown()
-    category.change(
-    show_products,
-    inputs=[category, search_box],
-    outputs=listings,
-)
 
-search_box.input(
-    show_products,
-    inputs=[category, search_box],
-    outputs=listings,
-)
+    category.change(
+        show_products,
+        inputs=[category, search_box],
+        outputs=listings,
+    )
+
+    search_box.input(
+        show_products,
+        inputs=[category, search_box],
+        outputs=listings,
+    )
 
     
     gr.Markdown(
@@ -276,12 +272,15 @@ search_box.input(
         Prices, availability, suppliers, and delivery must be confirmed.
         """
     )
-
+    
     demo.load(
-    show_products,
-    inputs=[category, search_box],
-    outputs=listings,
-)
+        show_products,
+        inputs=[category, search_box],
+        outputs=listings,
+    )
+
+
+    
 
 if __name__ == "__main__":
     demo.launch(
