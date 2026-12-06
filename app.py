@@ -92,15 +92,51 @@ def enquire(product_name):
     return make_whatsapp_link(product_name)
 
 
-with gr.Blocks(title="BuildMate | Osogbo") as demo:
-    gr.Markdown(
-        """
-        # 🏗️ BuildMate
-        ### Find construction equipment and building materials in Osogbo
 
-        Discover listings and contact suppliers through WhatsApp.
-        """
-    )
+with gr.Blocks(
+    title="BuildMate | Construction Marketplace",
+    theme=gr.themes.Soft(
+        primary_hue="blue",
+        secondary_hue="sky",
+        neutral_hue="slate",
+    ),
+    css="""
+    .gradio-container {
+        max-width: 1100px !important;
+        margin: auto !important;
+        background: #EAF6FF !important;
+    }
+    """
+) as demo:
+
+    
+gr.Markdown(
+    """
+    <div style="
+        background: linear-gradient(135deg, #DDF1FF, #F5FAFF);
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid #B9DFFF;
+        margin-bottom: 20px;
+    ">
+        <div style="font-size: 14px; color: #2474B8;
+                    font-weight: 700; letter-spacing: 2px;">
+            YOUR CONSTRUCTION MARKETPLACE
+        </div>
+        <h1 style="color: #155E9A; margin-bottom: 8px;">
+            🏗️ BuildMate
+        </h1>
+        <p style="color: #46677F; font-size: 17px;">
+            Find construction equipment and building materials
+            in Osogbo and Ado-Ekiti.
+        </p>
+        <p style="color: #46677F;">
+            Browse listings, compare options, and enquire with suppliers.
+        </p>
+    </div>
+    """
+)
+
 
     category = gr.Dropdown(
         choices=[
