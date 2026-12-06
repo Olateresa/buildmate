@@ -100,13 +100,61 @@ with gr.Blocks(
         secondary_hue="sky",
         neutral_hue="slate",
     ),
-    css="""
-    .gradio-container {
-        max-width: 1100px !important;
-        margin: auto !important;
-        background: #EAF6FF !important;
-    }
-    """
+    
+css="""
+.gradio-container {
+    max-width: 1100px !important;
+    margin: auto !important;
+    background: #EAF6FF !important;
+}
+
+/* Light-blue theme for the whole page */
+body, .gradio-container {
+    background: #EAF6FF !important;
+}
+
+/* Clean white panels */
+.gradio-container .block,
+.gradio-container .form {
+    border-color: #C9E5FA !important;
+    border-radius: 14px !important;
+}
+
+/* Blue buttons */
+.gradio-container button {
+    border-radius: 10px !important;
+}
+
+/* Clear headings */
+.gradio-container h1,
+.gradio-container h2,
+.gradio-container h3 {
+    color: #155E9A !important;
+}
+
+/* Comfortable content spacing */
+.gradio-container .wrap {
+    gap: 14px !important;
+}
+"""
+```
+
+### What this update does
+
+- Gives the page a soft light-blue background.
+- Adds gentle blue borders and rounded panels.
+- Makes headings blue and buttons rounded.
+- Keeps your existing listings, filters, and enquiry logic unchanged.
+
+## Step 7 — Save and test
+
+1. Commit to GitHub with the message: `Improve BuildMate light blue styling`
+2. Wait for Render to show **Live**.
+3. Open BuildMate and check the Osogbo listings and Ado-Ekiti section.
+
+Don't change anything else yet.
+
+**Tell me when the styling is deployed**, and we'll improve how each product listing is presented next.
 ) as demo:
     gr.Markdown(
     """
