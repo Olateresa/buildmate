@@ -165,6 +165,16 @@ with gr.Blocks(
     .gradio-container .wrap {
         gap: 14px !important;
     }
+    /* Mobile-friendly form controls */
+.gradio-container input,
+.gradio-container textarea,
+.gradio-container select {
+    font-size: 16px !important;
+}
+
+.gradio-container button {
+    min-height: 44px !important;
+}
     """
 ) as demo:
     gr.Markdown(
