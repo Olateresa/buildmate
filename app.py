@@ -195,10 +195,10 @@ with gr.Blocks(
     
     )
     search_box = gr.Textbox(
-        label="Search products",
-        placeholder="Try cement, mixer, generator, or sand...",
-    )
-
+    label="🔎 Search BuildMate",
+    placeholder="Try cement, mixer, generator, or sand...",
+    info="Search by product name, category, or location.",
+)
     category = gr.Dropdown(
         choices=[
             "All",
