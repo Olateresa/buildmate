@@ -134,10 +134,13 @@ with gr.Blocks(
     ),
     css="""
     .gradio-container {
-        max-width: 1100px !important;
-        margin: auto !important;
-        background: #EAF6FF !important;
-    }
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: auto !important;
+    padding: 12px !important;
+    background: #EAF6FF !important;
+    box-sizing: border-box !important;
+}
 
     body, .gradio-container {
         background: #EAF6FF !important;
