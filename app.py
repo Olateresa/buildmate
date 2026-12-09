@@ -1,6 +1,7 @@
 
 import gradio as gr
 import os
+import urllib.parse
 from supabase import create_client
 
 # BuildMate: Osogbo construction marketplace prototype
@@ -61,12 +62,13 @@ PRODUCTS = [
 
 def show_products(category, search_text=""):
     results = []
+    search_text = (search_text or "").strip().lower()
 
     for product in PRODUCTS:
         if category != "All" and product["category"] != category:
             continue
 
-        if search_text.strip().lower() not in (
+        if search_text not in (
             product["name"] + " " +
             product["category"] + " " +
             product["location"] + " " +
@@ -133,10 +135,13 @@ with gr.Blocks(
     ),
     css="""
     .gradio-container {
-        max-width: 1100px !important;
-        margin: auto !important;
-        background: #EAF6FF !important;
-    }
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: auto !important;
+    padding: 12px !important;
+    background: #EAF6FF !important;
+    box-sizing: border-box !important;
+}
 
     body, .gradio-container {
         background: #EAF6FF !important;
@@ -161,6 +166,16 @@ with gr.Blocks(
     .gradio-container .wrap {
         gap: 14px !important;
     }
+    /* Mobile-friendly form controls */
+.gradio-container input,
+.gradio-container textarea,
+.gradio-container select {
+    font-size: 16px !important;
+}
+
+.gradio-container button {
+    min-height: 44px !important;
+}
     """
 ) as demo:
     gr.Markdown(
@@ -191,10 +206,10 @@ with gr.Blocks(
     
     )
     search_box = gr.Textbox(
-        label="Search products",
-        placeholder="Try cement, mixer, generator, or sand...",
-    )
-
+    label="🔎 Search BuildMate",
+    placeholder="Try cement, mixer, generator, or sand...",
+    info="Search by product name, category, or location.",
+)
     category = gr.Dropdown(
         choices=[
             "All",
