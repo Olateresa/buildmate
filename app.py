@@ -62,12 +62,13 @@ PRODUCTS = [
 
 def show_products(category, search_text=""):
     results = []
+    search_text = (search_text or "").strip().lower()
 
     for product in PRODUCTS:
         if category != "All" and product["category"] != category:
             continue
 
-        if search_text.strip().lower() not in (
+        if search_text not in (
             product["name"] + " " +
             product["category"] + " " +
             product["location"] + " " +
